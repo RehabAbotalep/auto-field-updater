@@ -1,0 +1,20 @@
+{
+  "$schema": "./field-config.schema.json",
+  "fields": [
+    {
+      "name": "Date",
+      "type": "date",
+      "value": "auto"
+    },
+    {
+      "name": "Week",
+      "type": "text",
+      "value": "auto"
+    },
+    {
+      "name": "Month",
+      "type": "single-select",
+      "value": "auto"
+    }
+  ]
+}

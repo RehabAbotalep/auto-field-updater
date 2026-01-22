@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Auto Field Updater Configuration",
+  "description": "Configuration for automatically updating GitHub Project fields when issues are closed",
+  "type": "object",
+  "required": ["fields"],
+  "properties": {
+    "fields": {
+      "type": "array",
+      "description": "List of fields to update",
+      "items": {
+        "type": "object",
+        "required": ["name", "type", "value"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The exact name of the field in your GitHub Project"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["date", "text", "number", "single-select"],
+            "description": "The type of the field"
+          },
+          "value": {
+            "type": "string",
+            "description": "The value to set. Use 'auto' for automatic values based on field name (Date, Week, Month, Year, Quarter)"
+          }
+        }
+      }
+    }
+  }
+}

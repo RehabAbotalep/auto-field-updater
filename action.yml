@@ -1,0 +1,27 @@
+name: 'Auto Field Updater'
+description: 'Automatically updates custom project fields when issues are closed'
+author: 'Rehab Ragab'
+
+branding:
+  icon: 'calendar'
+  color: 'blue'
+
+inputs:
+  github-token:
+    description: 'GitHub token with project access (requires `project` scope for organization projects)'
+    required: true
+  project-number:
+    description: 'The project number (found in the project URL)'
+    required: true
+  organization:
+    description: 'Organization name (leave empty for user projects)'
+    required: false
+    default: ''
+  config-file:
+    description: 'Path to the field configuration JSON file'
+    required: false
+    default: '.github/field-config.json'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'

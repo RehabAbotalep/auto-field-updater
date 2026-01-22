@@ -1,0 +1,20 @@
+name: Test Auto Field Updater
+
+on:
+  issues:
+    types: [closed]
+
+jobs:
+  update-fields:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Update Issue Custom Fields
+        uses: RehabAbotalep/auto-field-updater@v1
+        with:
+          github-token: ${{ secrets.PROJECT_TOKEN }}
+          project-number: '12'
+          organization: 'ThePlaygroundHub'
+          # config-file: '.github/field-config.json'  # Optional, this is the default
